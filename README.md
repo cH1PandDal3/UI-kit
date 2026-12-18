@@ -1,16 +1,58 @@
-# React + Vite
+# CS2HUB — UI-Kit и трекер матчей Counter-Strike 2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Библиотека переиспользуемых React-компонентов с поддержкой светлой и тёмной темы, реализованная на примере киберспортивного портала матчей и турниров по CS2.
 
-Currently, two official plugins are available:
+## Стек технологий
+- **React + Vite**
+- **CSS Variables** — динамическое переключение светлой и тёмной темы (`[data-theme="dark"]` / `[data-theme="light"]`)
+- **History API** — собственный клиентский роутинг без сторонних библиотек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Компоненты UI-Kit
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Компонент | Путь | Назначение |
+| :--- | :--- | :--- |
+| **Button** | `src/components/Button/` | Кнопка с вариантами `primary` и `secondary`, поддержкой `disabled` и `type` |
+| **Input** | `src/components/Input/` | Поле ввода с заголовком (`label`), валидацией `required` и подсветкой фокуса |
+| **Form** | `src/components/Form/` | Форма создания матча, собранная из компонентов `Input` и `Button` |
+| **Pagination** | `src/components/Pagination/` | Постраничная навигация с кнопками `←` / `→` и номерами страниц |
+| **Modal** | `src/components/Modal/` | Всплывающее окно с закрытием по крестику, кнопке или клику на фон |
+| **Route / Link** | `src/components/Route/` | Клиентский роутер на базе `window.history.pushState` и `popstate` |
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Объяснение кнопок и элементов управления
+
+### Шапка сайта (Header)
+- **«Матчи» / «Турниры»** (`Link` + `Route`) — переключают разделы портала без перезагрузки вкладки браузера.
+- **«+ Добавить матч»** (`Button variant="primary"`) — открывает модальное окно (`Modal`) с формой (`Form`) для добавления новой встречи в общий список.
+- **«☀️ Светлая» / «🌙 Тёмная»** (`Button variant="secondary"`) — переключает цветовую тему всего интерфейса через CSS-переменные.
+
+### Панель фильтрации и список матчей
+- **Поле поиска** (`Input`) — фильтрует матчи в реальном времени по названию команды или турнира.
+- **«Все матчи» / «🔴 LIVE» / «Предстоящие» / «Завершённые»** (`Button`) — кнопки-вкладки для фильтрации матчей по статусу. Активная кнопка выделяется стилем `primary`, остальные — `secondary`.
+- **Карточка матча** — при клике открывает модальное окно (`Modal`) со счётом по картам и ссылкой на [HLTV.org](https://hltv.org).
+
+### Навигация и модальные окна
+- **Кнопки пагинации (`←`, `1`, `2`, `→`)** (`Pagination`) — переключают страницы списка (по 4 матча на страницу); крайние стрелки автоматически блокируются на первой и последней странице.
+- **«Добавить матч»** (`Button type="submit"` внутри `Form`) — проверяет заполнение полей и добавляет новый матч в начало списка.
+- **«Закрыть» / `×`** — закрывают активное модальное окно.
+
+---
+
+## Установка и запуск
+
+```bash
+# 1. Клонировать репозиторий
+git clone https://github.com
+
+# 2. Перейти в папку проекта
+cd my-ui-kit
+
+# 3. Установить зависимости
+npm install
+
+# 4. Запустить проект локально
+npm run dev
+```
