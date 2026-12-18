@@ -9,6 +9,13 @@ import { INITIAL_MATCHES } from './data/matches';
 
 const ITEMS_PER_PAGE = 4;
 
+const EVENTS_LIST = [
+  { id: 1, title: 'PGL Major Singapore 2026', prize: '$1,250,000', status: 'Завершён', winner: 'FURIA' },
+  { id: 2, title: 'Digital Crusade DraculaN Season 8', prize: '$50,000', status: 'Идёт сейчас', winner: '—' },
+  { id: 3, title: 'IEM Kraków 2027 Stage 1', prize: '$1,000,000', status: 'Скоро', winner: '—' },
+  { id: 4, title: 'BLAST Bounty 2027 Season 1', prize: '$500,000', status: 'Скоро', winner: '—' },
+];
+
 export default function App() {
   const [theme, setTheme] = useState('dark');
   const [matches, setMatches] = useState(INITIAL_MATCHES);
@@ -72,8 +79,8 @@ export default function App() {
               CS2<span style={{ color: 'var(--text-primary)' }}>HUB</span>
             </span>
             <nav style={{ display: 'flex', gap: '8px' }}>
-              <Link to="/" onNavigate={navigate}>Матчи и турниры</Link>
-              <Link to="/uikit" onNavigate={navigate}>Компоненты UI-Kit</Link>
+              <Link to="/" onNavigate={navigate}>Матчи</Link>
+              <Link to="/events" onNavigate={navigate}>Турниры</Link>
             </nav>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -154,10 +161,34 @@ export default function App() {
           </div>
         </Route>
 
-        <Route path="/uikit" currentPath={currentPath}>
-          <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '24px' }}>
-            <h2 style={{ marginTop: 0 }}>Компоненты UI-Kit</h2>
-            <p>Input, Button, Form, Pagination, Modal, Route и переключение темы.</p>
+        <Route path="/events" currentPath={currentPath}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {EVENTS_LIST.map((ev) => (
+              <div
+                key={ev.id}
+                style={{
+                  backgroundColor: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: '8px',
+                  padding: '16px 20px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '12px',
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '16px' }}>{ev.title}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
+                    Статус: {ev.status} • Победитель: {ev.winner}
+                  </div>
+                </div>
+                <div style={{ fontWeight: 700, color: 'var(--accent-color)', fontSize: '15px' }}>
+                  {ev.prize}
+                </div>
+              </div>
+            ))}
           </div>
         </Route>
       </main>
